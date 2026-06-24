@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+    /* Soft Luxury Palette */
+    --color-gold: #C9A74E;
+    --color-gold-light: #DFCA8B;
+    --color-gold-dark: #A68434;
+    --color-beige: #F7F3EF;
+    --color-beige-dark: #E8E2DD;
+    --color-luxury-black: #1A1A1A;
+    --color-luxury-cream: #FDFCF8;
+    
+    --font-sans: 'Poppins', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-ring: hsl(var(--ring));
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-destructive: hsl(var(--destructive));
+    --color-destructive-foreground: hsl(var(--destructive-foreground));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+    
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-full: 9999px;
+
+    /* Custom Animations */
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    --animate-fade-in: fade-in 0.6s ease-out;
+}
+
+@layer base {
+  :root {
+    --background: 30 20% 95%; /* beige #F7F3EF */
+    --foreground: 0 0% 10%; /* luxury-black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 44 54% 55%; /* gold #C9A74E */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 15% 90%; /* beige-dark */
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 30 10% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 44 54% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 44 30% 92%; /* soft gold/beige border */
+    --input: 44 30% 92%;
+    --ring: 44 54% 55%;
+
+    --radius: 0.75rem; 
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-beige text-luxury-black font-sans selection:bg-gold selection:text-white;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .soft-button {
+    @apply relative overflow-hidden bg-gold text-white px-8 py-3 font-bold uppercase tracking-widest text-[11px] rounded-full transition-all duration-300 hover:bg-gold-dark hover:shadow-lg hover:shadow-gold/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .soft-button-outline {
+    @apply relative overflow-hidden bg-white border border-gold text-gold px-8 py-3 font-bold uppercase tracking-widest text-[11px] rounded-full transition-all duration-300 hover:bg-gold hover:text-white active:scale-95;
+  }
+
+  .soft-input {
+    @apply w-full bg-white border border-beige-dark px-5 py-3 text-sm rounded-xl focus:outline-none focus:border-gold transition-all placeholder:text-slate-400;
+  }
+
+  .soft-card {
+    @apply bg-white border border-beige-dark/50 rounded-xl shadow-sm transition-all duration-500 hover:shadow-md hover:border-gold/30;
+  }
+}
